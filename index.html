@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavender EdTech | Научный подход к корпоративному обучению</title>
+    <!-- Шрифты и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f6ff;
+            color: #1e1a2b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Лавандовая палитра (более яркая) */
+        :root {
+            --lavender-mist: #f1ebff;
+            --lavender-blossom: #dcc9ff;
+            --lavender-field: #c4a7e7;
+            --lavender-royal: #9f7bd9;
+            --lavender-deep: #7f5bb3;
+            --accent-glow: #b38fdc;
+            --text-dark: #1f1a2e;
+            --text-soft: #3d354e;
+            --white-soft: #ffffff;
+            --shadow-soft: 0 20px 40px -15px rgba(127, 91, 179, 0.25);
+            --gradient-lavender: linear-gradient(135deg, #f1ebff 0%, #e6d9ff 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fcfaff 100%);
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(145deg, #2d2740 0%, #5e4b7a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+            color: var(--text-dark);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--lavender-royal), var(--lavender-field));
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--lavender-royal);
+            color: white;
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -8px var(--lavender-royal);
+            font-size: 1.1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+        }
+        .btn:hover {
+            background: var(--lavender-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px var(--lavender-deep);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--lavender-royal);
+            color: var(--lavender-royal);
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+        .btn-outline:hover {
+            background: var(--lavender-royal);
+            color: white;
+            border-color: var(--lavender-royal);
+            transform: translateY(-3px);
+        }
+
+        /* Хедер */
+        header {
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7f5bb3, #b38fdc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--lavender-royal);
+        }
+
+        /* Hero секция */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            padding: 3rem 0 5rem;
+        }
+        .hero-content {
+            flex: 1 1 450px;
+        }
+        .hero-badge {
+            background: var(--lavender-mist);
+            color: var(--lavender-deep);
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(127,91,179,0.2);
+            font-size: 0.95rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .stat-item {
+            text-align: left;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--lavender-deep);
+            line-height: 1;
+        }
+        .stat-label {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+        .hero-image {
+            flex: 1 1 400px;
+            text-align: center;
+        }
+        .hero-image i {
+            font-size: 14rem;
+            color: var(--lavender-field);
+            filter: drop-shadow(0 20px 20px rgba(127,91,179,0.3));
+        }
+
+        /* Секция проблем/решений */
+        .problems {
+            background: var(--gradient-lavender);
+            border-radius: 60px;
+            padding: 4rem 2.5rem;
+            margin: 4rem 0;
+        }
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .problem-card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .problem-icon {
+            font-size: 2.5rem;
+            color: var(--lavender-royal);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Продукты */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .product-card {
+            background: var(--gradient-card);
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(196, 167, 231, 0.3);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: scale(1.02);
+            border-color: var(--lavender-royal);
+        }
+        .product-card:before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background: var(--lavender-blossom);
+            opacity: 0.3;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .product-icon {
+            font-size: 2.8rem;
+            color: var(--lavender-deep);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--lavender-deep);
+            margin: 1rem 0;
+        }
+        .product-price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-soft);
+        }
+
+        /* Команда */
+        .team {
+            margin: 5rem 0;
+        }
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .team-member {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            flex: 1 1 250px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--lavender-blossom);
+        }
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            background: var(--lavender-mist);
+            border-radius: 60px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--lavender-deep);
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(127,91,179,0.2);
+        }
+
+        /* Процесс */
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+            justify-content: center;
+        }
+        .step {
+            flex: 1 1 200px;
+            text-align: center;
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--lavender-royal);
+            color: white;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        /* CTA */
+        .cta-big {
+            background: linear-gradient(145deg, #9f7bd9, #7f5bb3);
+            border-radius: 70px;
+            padding: 4rem 3rem;
+            text-align: center;
+            color: white;
+            margin: 5rem 0;
+        }
+        .cta-big h2 {
+            color: white;
+        }
+        .cta-big h2:after {
+            background: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .cta-big .btn {
+            background: white;
+            color: var(--lavender-deep);
+            box-shadow: 0 15px 30px -10px #3d2e5c;
+            margin-top: 2rem;
+        }
+        .cta-big .btn:hover {
+            background: var(--lavender-mist);
+            color: var(--lavender-deep);
+        }
+
+        /* Соцсети */
+        .social-links a {
+            color: var(--lavender-royal);
+            font-size: 2rem;
+            margin: 0 0.5rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: var(--lavender-deep);
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: #6b5b7e;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            header { flex-direction: column; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .hero-content { text-align: center; }
+            .hero-stats { justify-content: center; }
+            .stat-item { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="logo">Lavender EdTech</div>
+            <div class="nav-links">
+                <a href="#solutions">Решения</a>
+                <a href="#products">Продукты</a>
+                <a href="#team">Команда</a>
+                <a href="#contact">Контакты</a>
+                <a href="#contact" class="btn btn-outline" style="padding: 0.7rem 2rem;">Связаться</a>
+            </div>
+        </header>
+
+        <!-- Герой -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-gem" style="margin-right: 8px;"></i> EdTech с научным подходом</span>
+                <h1>Корпоративное обучение, которое приносит измеримую прибыль</h1>
+                <p style="font-size: 1.2rem; color: var(--text-soft); margin-bottom: 2rem;">
+                    Мы — команда из трёх PhD-кандидатов и педагогических дизайнеров. Создаём платформы и программы, которые повышают эффективность сотрудников до 40% за счёт персонализации, геймификации и аналитики.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">PhD in Education (в процессе)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">лет опыта в образовании</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">языка (кит., англ., рус.)</div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#contact" class="btn">Получить консультацию</a>
+                    <a href="#products" class="btn btn-outline">Наши продукты</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-rocket"></i>
+            </div>
+        </section>
+
+        <!-- Проблемы и решения -->
+        <section class="problems" id="solutions">
+            <h2 style="color: var(--text-dark);">Что тормозит ваш бизнес?</h2>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Нет измеримого эффекта от обучения</h3>
+                    <p>Тратите бюджеты, но не видите роста KPI? Мы внедряем метрики и доказываем ROI каждого курса.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Языковые и культурные барьеры</h3>
+                    <p>Работаете с международными командами? Наши эксперты по китайскому и английскому создают контент, который работает в любой точке мира.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Сотрудники не хотят учиться</h3>
+                    <p>Скучные лекции и тесты убивают мотивацию. Геймификация, микрообучение и AI-персонализация от нас — и вовлечённость растёт на 60%.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Продукты -->
+        <section id="products">
+            <h2>Решения под любой запрос</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-search"></i></div>
+                    <h3>Аудит системы обучения</h3>
+                    <p>Анализ текущих программ, выявление узких мест, дорожная карта трансформации.</p>
+                    <div class="product-price">от 200 000 ₽</div>
+                    <a href="#contact" class="btn-outline" style="display: inline-block; padding: 0.7rem 2rem; border-radius: 40px; text-decoration: none;">Заказать</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>Разработка курсов под ключ</h3>
+                    <p>От сценария до дизайна и верстки. Любая тематика, любой язык.</p>
+                    <div class="product-price">от 500 000 ₽</div>
+                    <a href="#contact" class="btn-outline" style="display: inline-block; padding: 0.7rem 2rem; border-radius: 40px; text-decoration: none;">Заказать</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>SaaS-платформа (LMS/LXP)</h3>
+                    <p>Современная облачная платформа с ИИ-аналитикой, геймификацией и интеграциями.</p>
+                    <div class="product-price">от 50 000 ₽/мес</div>
+                    <a href="#contact" class="btn-outline" style="display: inline-block; padding: 0.7rem 2rem; border-radius: 40px; text-decoration: none;">Заказать</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-flask"></i></div>
+                    <h3>Исследования эффективности</h3>
+                    <p>Научное обоснование ваших программ, публикации, повышение HR-бренда.</p>
+                    <div class="product-price">от $100 000</div>
+                    <a href="#contact" class="btn-outline" style="display: inline-block; padding: 0.7rem 2rem; border-radius: 40px; text-decoration: none;">Заказать</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Команда -->
+        <section id="team" class="team">
+            <h2>Кто будет создавать ваш успех</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Анна</h3>
+                    <p>Китайский, педагогический дизайн, PhD (HSE/Хельсинки)</p>
+                    <p style="margin-top: 1rem; color: var(--text-soft);">7 лет в лингводидактике, разработала 20+ корпоративных программ для международных компаний.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo"><i class="fas fa-user-tie"></i></div>
+                    <h3>Мария</h3>
+                    <p>Английский, L&D, PhD (ВШЭ)</p>
+                    <p style="margin-top: 1rem; color: var(--text-soft);">Экс-руководитель отдела обучения в IT-компании, автор бестселлера по корпоративному английскому.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo"><i class="fas fa-user-astronaut"></i></div>
+                    <h3>Екатерина</h3>
+                    <p>Обществознание, методология, PhD (МПГУ/ВолГУ)</p>
+                    <p style="margin-top: 1rem; color: var(--text-soft);">Специалист по критическому мышлению и soft skills, тренер топ-менеджеров.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Процесс работы -->
+        <section>
+            <h2>Как мы превращаем обучение в прибыль</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Диагностика</h3>
+                    <p>Анализируем бизнес-цели, аудиторию и текущие результаты.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Проектирование</h3>
+                    <p>Создаём образовательный дизайн, подбираем технологии.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Разработка</h3>
+                    <p>Строим платформу или курс с учётом всех требований.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Внедрение + аналитика</h3>
+                    <p>Запускаем, измеряем эффективность, оптимизируем.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Большой CTA -->
+        <section class="cta-big">
+            <h2>Готовы вывести обучение в вашей компании на новый уровень?</h2>
+            <p style="font-size: 1.3rem; max-width: 700px; margin: 2rem auto;">Получите бесплатную первичную консультацию и предварительный анализ ваших задач</p>
+            <a href="#contact" class="btn">Написать нам в Telegram</a>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" style="text-align: center; padding: 3rem 0;">
+            <h2>Свяжитесь с нами</h2>
+            <p style="margin-bottom: 2rem;">Ответим в течение нескольких часов</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn"><i class="fab fa-telegram" style="margin-right: 8px;"></i>Telegram</a>
+                <a href="#" class="btn btn-outline"><i class="fab fa-whatsapp" style="margin-right: 8px;"></i>WhatsApp</a>
+                <a href="#" class="btn btn-outline"><i class="fas fa-envelope" style="margin-right: 8px;"></i>Email</a>
+            </div>
+            <div class="social-links" style="margin-top: 3rem;">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Lavender EdTech. Научный подход, измеряемый результат.</p>
+        </footer>
+    </div>
+</body>
+</html>
